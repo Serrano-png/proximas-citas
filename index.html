@@ -1,0 +1,2129 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#14110b" />
+    <!-- Para agregarla a la pantalla de inicio y que se abra como app -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Tablero AS" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="data:," />
+    <title>Tablero de citas — AS Barbershop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #14110b;
+        --surface: #1e1a12;
+        --surface-2: #262013;
+        --text: #f7f3ed;
+        --dim: #b8ab8f;
+        --border: #3a3222;
+        --accent: #c9a24b;
+        --accent-ink: #14110b;
+        --danger: #d08a76;
+        --wa: #25d366;
+        --radius: 14px;
+        --font-display: "Oswald", "Arial Narrow", system-ui, sans-serif;
+        --font-body: "Inter", system-ui, -apple-system, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.45;
+        touch-action: manipulation;
+        overscroll-behavior-y: none;
+      }
+      button, [role="button"], select, summary,
+      input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      button { font-family: inherit; cursor: pointer; }
+      button:disabled { cursor: default; }
+      a { color: inherit; }
+      .font-display { font-family: var(--font-display); }
+      .hidden { display: none !important; }
+
+      .wrap { margin: 0 auto; width: 100%; max-width: 42rem; padding: 0 1rem 2.5rem; }
+      .card {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+      .section-title {
+        font-family: var(--font-display);
+        font-size: 1.125rem; font-weight: 600;
+        letter-spacing: 0.04em; text-transform: uppercase;
+        margin: 0;
+      }
+      .section { margin-top: 1.5rem; }
+      .dim { color: var(--dim); }
+      .small { font-size: 0.875rem; }
+      .xsmall { font-size: 0.75rem; }
+
+      .input {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        background: var(--bg);
+        color: var(--text);
+        padding: 0.625rem 0.75rem;
+        font-size: 1rem;
+        outline: none;
+        margin-top: 0.25rem;
+      }
+      .input:focus { border-color: var(--accent); }
+      label.field-label { font-size: 0.875rem; color: var(--dim); display: block; }
+
+      .btn-accent {
+        display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        width: 100%;
+        border: none; border-radius: var(--radius);
+        background: var(--accent); color: var(--accent-ink);
+        padding: 0.75rem 1rem;
+        font-family: var(--font-display);
+        font-size: 1rem; font-weight: 600;
+        letter-spacing: 0.04em; text-transform: uppercase;
+      }
+      .btn-accent:disabled { opacity: 0.5; }
+      .btn-outline-accent {
+        display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        width: 100%;
+        border: 1px solid var(--accent); border-radius: var(--radius);
+        background: transparent; color: var(--accent);
+        padding: 0.75rem 1rem;
+        font-family: var(--font-display);
+        font-size: 1rem; font-weight: 600;
+        letter-spacing: 0.04em; text-transform: uppercase;
+      }
+      .btn-outline-accent:disabled { opacity: 0.4; }
+      .btn-outline {
+        display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        width: 100%;
+        border: 1px solid var(--border); border-radius: var(--radius);
+        background: transparent; color: var(--text);
+        padding: 0.75rem 1rem;
+        font-family: var(--font-display);
+        font-size: 1rem; font-weight: 600;
+        letter-spacing: 0.04em; text-transform: uppercase;
+      }
+      .btn-outline:disabled { opacity: 0.5; }
+      .btn-danger {
+        display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        flex: 1;
+        border: none; border-radius: var(--radius);
+        background: var(--danger); color: #14110b;
+        padding: 0.75rem 1rem;
+        font-family: var(--font-display);
+        font-size: 1rem; font-weight: 600;
+        letter-spacing: 0.04em; text-transform: uppercase;
+      }
+      .btn-danger:disabled { opacity: 0.5; }
+      .pill-btn {
+        display: inline-flex; align-items: center; gap: 0.375rem;
+        border: 1px solid var(--border); border-radius: 999px;
+        background: var(--surface); color: var(--text);
+        padding: 0.375rem 0.75rem; font-size: 0.875rem;
+        text-decoration: none; min-height: 2.25rem;
+      }
+      .icon-btn {
+        display: flex; align-items: center; justify-content: center;
+        width: 2.5rem; height: 2.5rem; min-height: 2.5rem;
+        border: 1px solid var(--border); border-radius: 999px;
+        background: var(--surface); color: var(--text);
+      }
+      .icon-btn-sm {
+        display: flex; align-items: center; justify-content: center;
+        width: 2.25rem; height: 2.25rem; min-height: 2.25rem;
+        border: 1px solid var(--border); border-radius: 999px;
+        background: transparent; color: var(--dim); flex-shrink: 0;
+      }
+      .text-btn {
+        border: none; background: none; padding: 0.375rem 0.5rem;
+        display: inline-flex; align-items: center; gap: 0.375rem;
+        font-size: 0.875rem;
+      }
+      svg.ic { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+      svg.ic-sm { width: 1rem; height: 1rem; flex-shrink: 0; }
+
+      .error-text { color: var(--danger); font-size: 0.875rem; }
+      [role="alert"] { margin: 0; }
+
+      /* Bloqueo */
+      .lock-wrap {
+        min-height: 100vh; min-height: 100dvh;
+        display: flex; flex-direction: column;
+      }
+      .lock-main {
+        flex: 1; display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        padding: 1.5rem 1.5rem 4rem;
+      }
+      .lock-badge {
+        display: flex; align-items: center; justify-content: center;
+        width: 4rem; height: 4rem; border-radius: 999px;
+        border: 1px solid var(--border); background: var(--surface);
+        color: var(--accent);
+      }
+      .lock-badge svg { width: 1.75rem; height: 1.75rem; }
+      .pin-input {
+        margin-top: 0.75rem; width: 100%;
+        border: 1px solid var(--border); border-radius: var(--radius);
+        background: var(--surface); color: var(--text);
+        padding: 0.75rem 1rem; text-align: center;
+        font-family: var(--font-display); font-size: 1.875rem;
+        letter-spacing: 0.5em; outline: none;
+      }
+      .pin-input:focus { border-color: var(--accent); }
+
+      /* Citas de hoy: lo primero que se ve al abrir el tablero.
+         Lleva el margen superior grande (mínimo 3rem) para que nunca
+         quede debajo de la barra de estado del teléfono (hora, batería),
+         aunque el área segura reporte 0. */
+      .today-top {
+        margin-top: max(3rem, calc(0.75rem + env(safe-area-inset-top, 0px)));
+      }
+      /* Mes: apartado propio en su tarjeta, debajo de las citas de hoy. */
+      .month-bar {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 0.625rem 0.75rem;
+        margin-top: 1.5rem;
+      }
+      .month-bar .icon-btn {
+        width: 2.75rem; height: 2.75rem; min-height: 2.75rem;
+        flex-shrink: 0; position: relative; z-index: 2;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .toolbar { margin-top: 0.75rem; display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; }
+
+      .notice {
+        margin-top: 0.75rem;
+        display: flex; align-items: center; gap: 0.5rem;
+        border: 1px solid var(--accent); border-radius: var(--radius);
+        background: var(--surface); color: var(--text);
+        padding: 0.625rem 1rem; font-size: 0.875rem;
+      }
+      .notice.err { border-color: var(--danger); color: var(--danger); }
+
+      .stat-num { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
+      .divider-list { list-style: none; margin: 0; padding: 0; }
+      .divider-list > li { border-top: 1px solid var(--border); }
+      .divider-list > li:first-child { border-top: none; }
+
+      /* Citas */
+      .appt-row { padding: 0.75rem 1rem; }
+      .appt-row.canceled { opacity: 0.6; }
+      .appt-time { width: 5.5rem; flex-shrink: 0; }
+      .appt-actions { margin-top: 0.5rem; display: flex; gap: 0.5rem; padding-left: 6.25rem; }
+      .badge-canceled {
+        display: inline-block; margin-top: 0.25rem;
+        border-radius: 0.25rem; background: var(--bg);
+        padding: 0.125rem 0.5rem;
+        font-size: 0.75rem; font-weight: 600;
+        color: var(--danger); text-transform: uppercase;
+      }
+      .tag {
+        display: inline-block;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.125rem 0.5rem;
+        font-size: 0.75rem; font-weight: 600;
+        color: var(--text);
+        background: var(--bg);
+      }
+      .tag-walkin { border-color: var(--accent); color: var(--accent); }
+      .tag-done { border-color: var(--wa); color: var(--wa); }
+      .tag-pay-efectivo { color: var(--accent); }
+      .tag-pay-transferencia { color: var(--wa); }
+      .tag-pay-pendiente { color: var(--dim); }
+      .tags-row { margin-top: 0.375rem; display: flex; flex-wrap: wrap; gap: 0.375rem; }
+      .finish-box {
+        margin-top: 0.75rem; margin-left: 6.25rem;
+        border: 1px solid var(--border); border-radius: var(--radius);
+        background: var(--surface-2); padding: 0.75rem;
+      }
+      @media (max-width: 480px) {
+        .finish-box { margin-left: 0; }
+        .appt-actions { padding-left: 0; flex-wrap: wrap; }
+      }
+      .legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; }
+      .legend-item { display: flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; color: var(--dim); }
+      .legend-dot { width: 0.75rem; height: 0.75rem; border-radius: 0.25rem; flex-shrink: 0; display: inline-block; }
+      .check-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; font-size: 0.875rem; }
+      .check-row input { width: 1.25rem; height: 1.25rem; accent-color: var(--accent); }
+      .day-title {
+        font-size: 0.875rem; font-weight: 500;
+        letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim);
+        margin: 0;
+      }
+
+      /* Los números de "Ganancias del mes" se tocan y abren su lista
+         en un recuadro aparte, para no alargar la página. */
+      .stat-btn {
+        border: none; background: none; color: inherit;
+        padding: 0.25rem 0.5rem; min-height: 2.75rem;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .list-panel { height: 92dvh; display: flex; flex-direction: column; overflow: hidden; }
+      .list-scroll { flex: 1; overflow-y: auto; margin-top: 0.25rem; padding-bottom: 0.5rem; }
+      @media (min-width: 640px) { .list-panel { height: 85dvh; } }
+
+      /* Gráfica de ganancias por semana */
+      .week-chart-svg { display: block; width: 100%; height: auto; }
+      .week-bar-group { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .week-bar-group:focus { outline: none; }
+      .week-bar-group:focus .week-bar { stroke: var(--text); stroke-width: 1.5; }
+      .week-day-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+        padding: 0.625rem 0;
+      }
+
+      /* Precios */
+      .price-input {
+        width: 5rem; text-align: right;
+        border: 1px solid var(--border); border-radius: 0.5rem;
+        background: var(--bg); color: var(--text);
+        padding: 0.5rem 0.75rem;
+        font-family: var(--font-display); font-size: 1.125rem; outline: none;
+      }
+      .price-input:focus { border-color: var(--accent); }
+      .price-save {
+        border: none; border-radius: 0.5rem;
+        background: var(--accent); color: var(--accent-ink);
+        padding: 0.5rem 0.75rem;
+        font-family: var(--font-display); font-size: 0.875rem; font-weight: 600;
+        letter-spacing: 0.04em; text-transform: uppercase;
+      }
+      .price-save:disabled { opacity: 0.4; }
+
+      /* Sellos */
+      .stamps { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.375rem; }
+      .stamp {
+        display: flex; align-items: center; justify-content: center;
+        width: 2rem; height: 2rem; border-radius: 999px;
+        border: 1px solid var(--border); color: var(--dim);
+      }
+      .stamp.filled { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+      .stamp svg { width: 1rem; height: 1rem; }
+
+      .code-box {
+        margin-top: 1rem; text-align: center;
+        border: 1px solid var(--border); border-radius: 0.5rem;
+        background: var(--bg); padding: 0.75rem 1rem;
+      }
+      .code-value {
+        margin: 0.25rem 0 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 1.5rem; font-weight: 700;
+        letter-spacing: 0.2em; color: var(--accent);
+        word-break: break-all;
+      }
+
+      .search-result {
+        width: 100%; text-align: left;
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+        border: 1px solid var(--border); border-radius: 0.5rem;
+        background: var(--bg); color: var(--text);
+        padding: 0.625rem 0.75rem;
+      }
+      .subhead {
+        font-family: var(--font-display);
+        font-size: 1rem; font-weight: 600;
+        letter-spacing: 0.04em; text-transform: uppercase; margin: 0;
+      }
+
+      /* Modales */
+      .modal-backdrop {
+        position: fixed; inset: 0; z-index: 50;
+        display: flex; align-items: flex-end; justify-content: center;
+        background: rgba(0, 0, 0, 0.7);
+      }
+      .modal-panel {
+        width: 100%; max-width: 28rem;
+        border-radius: 1rem 1rem 0 0;
+        background: var(--surface);
+        padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+        max-height: 92dvh; overflow-y: auto;
+      }
+      @media (min-width: 640px) {
+        .modal-backdrop { align-items: center; }
+        .modal-panel { border-radius: 1rem; }
+      }
+      .spin { animation: spin 1s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        .spin { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= Pantalla de bloqueo ================= -->
+    <div id="lock-screen" class="lock-wrap">
+      <main class="lock-main">
+        <div class="lock-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>
+        </div>
+        <h1 class="font-display" style="margin:1.25rem 0 0;font-size:1.5rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Tablero de citas</h1>
+        <p class="dim small" style="margin:0.25rem 0 0;">AS Barbershop</p>
+        <form id="pin-form" style="margin-top:2rem;width:100%;max-width:20rem;" novalidate>
+          <label for="pin" style="display:block;text-align:center;font-size:0.875rem;color:var(--dim);">Ingresa tu PIN</label>
+          <input id="pin" class="pin-input" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN de 4 dígitos" />
+          <p id="pin-error" role="alert" class="error-text hidden" style="margin-top:0.75rem;text-align:center;"></p>
+          <button type="submit" class="btn-accent" style="margin-top:1.25rem;">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Entrar
+          </button>
+        </form>
+      </main>
+    </div>
+
+    <!-- ================= Tablero ================= -->
+    <div id="dashboard" class="hidden">
+      <main class="wrap">
+        <!-- Citas de hoy: lo primero que se ve al abrir el tablero -->
+        <section aria-label="Citas de hoy" class="today-top">
+          <div class="card" style="padding:1rem;">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:0.5rem;">
+              <h2 class="section-title">Citas de hoy</h2>
+              <span id="today-date" class="small dim" style="text-align:right;"></span>
+            </div>
+            <p id="today-loading" class="small dim" style="margin:0.75rem 0 0;">Cargando las citas de hoy…</p>
+            <p id="today-error" class="error-text hidden" style="margin:0.75rem 0 0;">No se pudieron cargar las citas de hoy.</p>
+            <p id="today-empty" class="small dim hidden" style="margin:0.75rem 0 0;">Hoy no hay citas agendadas.</p>
+            <ul id="today-list" class="divider-list hidden" style="margin-top:0.25rem;"></ul>
+            <button type="button" id="today-toggle" class="btn-outline hidden" style="margin-top:0.75rem;padding:0.5rem 1rem;">Mostrar citas</button>
+          </div>
+        </section>
+
+        <div class="month-bar">
+          <button type="button" id="month-prev" class="icon-btn" aria-label="Mes anterior">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div style="text-align:center;flex:1;min-width:0;">
+            <button type="button" id="month-label" class="font-display" aria-haspopup="true" aria-expanded="false" aria-label="Elegir mes y año" style="border:none;background:none;color:var(--text);margin:0;padding:0.25rem 0.5rem;font-size:1.25rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;min-height:2.75rem;"></button>
+            <button type="button" id="month-today" class="hidden" style="border:none;background:none;color:var(--accent);font-size:0.75rem;text-decoration:underline;min-height:2rem;">Volver al mes actual</button>
+          </div>
+          <button type="button" id="month-next" class="icon-btn" aria-label="Mes siguiente">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <div id="month-picker" class="card hidden" style="margin-top:0.75rem;padding:0.75rem;">
+          <div style="display:flex;gap:0.5rem;">
+            <select id="picker-month" class="input" style="margin-top:0;flex:1;" aria-label="Mes"></select>
+            <select id="picker-year" class="input" style="margin-top:0;width:6.5rem;" aria-label="Año"></select>
+          </div>
+          <div style="display:flex;gap:0.5rem;margin-top:0.75rem;">
+            <button type="button" id="picker-cancel" class="btn-outline" style="flex:1;padding:0.5rem;">Cancelar</button>
+            <button type="button" id="picker-go" class="btn-accent" style="flex:1;padding:0.5rem;">Ir al mes</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button type="button" id="refresh-btn" class="pill-btn">
+            <svg id="refresh-icon" class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            Actualizar
+          </button>
+          <button type="button" id="lock-btn" class="pill-btn">
+            <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Bloquear
+          </button>
+        </div>
+
+        <div id="notice" class="notice hidden" role="status"></div>
+
+        <p id="month-loading" class="hidden" style="padding:4rem 0;text-align:center;font-size:0.875rem;color:var(--dim);">Cargando citas…</p>
+
+        <div id="month-error" class="hidden" style="padding:4rem 0;text-align:center;">
+          <p id="month-error-text" class="error-text"></p>
+          <button type="button" id="month-retry" class="btn-accent" style="width:auto;display:inline-flex;margin-top:1rem;padding-left:1.25rem;padding-right:1.25rem;">Reintentar</button>
+        </div>
+
+        <div id="month-content" class="hidden">
+          <!-- Ganancias -->
+          <section aria-label="Ganancias del mes" style="margin-top:1rem;">
+            <div class="card" style="padding:1.25rem;text-align:center;">
+              <p class="dim" style="margin:0;font-size:0.875rem;letter-spacing:0.04em;text-transform:uppercase;">Ganancias del mes</p>
+              <p id="earnings" class="font-display" style="margin:0.25rem 0 0;font-size:3rem;font-weight:700;color:var(--accent);"></p>
+              <p id="earnings-split" class="small dim" style="margin:0.5rem 0 0;"></p>
+              <div style="margin-top:1rem;display:flex;justify-content:center;gap:2rem;">
+                <button type="button" class="stat-btn" id="stat-completed" aria-haspopup="dialog" aria-label="Ver citas realizadas">
+                  <span id="completed-count" class="stat-num" style="display:block;"></span>
+                  <span class="dim xsmall" style="display:block;">Citas realizadas</span>
+                </button>
+                <button type="button" class="stat-btn" id="stat-canceled" aria-haspopup="dialog" aria-label="Ver citas canceladas">
+                  <span id="canceled-count" class="stat-num" style="display:block;"></span>
+                  <span class="dim xsmall" style="display:block;">Canceladas</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Ganancias por semana -->
+          <section aria-label="Ganancias por semana" class="section">
+            <h2 class="section-title">Ganancias por semana</h2>
+            <div class="card" style="margin-top:0.5rem;padding:1rem;">
+              <div id="week-chart"></div>
+              <div class="legend" aria-label="Leyenda de métodos de pago">
+                <span class="legend-item"><span class="legend-dot" style="background:var(--accent);"></span>Efectivo</span>
+                <span class="legend-item"><span class="legend-dot" style="background:var(--wa);"></span>Transferencia</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#6b5c33;"></span>Pendiente</span>
+              </div>
+              <p class="xsmall dim" style="margin:0.5rem 0 0;">Toca una semana para ver cuánto se ganó cada día.</p>
+              <div id="week-detail"></div>
+            </div>
+          </section>
+
+          <!-- Servicios -->
+          <section aria-label="Servicios del mes" class="section">
+            <h2 class="section-title">Servicios hechos</h2>
+            <div class="card" style="margin-top:0.5rem;padding:0.25rem 1rem;">
+              <p id="services-empty" class="small dim hidden" style="padding:0.75rem 0;margin:0;">Sin servicios registrados este mes.</p>
+              <ul id="services-list" class="divider-list"></ul>
+            </div>
+          </section>
+
+          <!-- Precios -->
+          <section aria-label="Precios" class="section">
+            <h2 class="section-title">Precios</h2>
+            <div class="card" style="margin-top:0.5rem;padding:0.25rem 1rem;">
+              <div id="prices-list"></div>
+              <p class="xsmall dim" style="padding:0.5rem 0;margin:0;">Al guardar, el precio nuevo aplica en este tablero y en la página de la barbería.</p>
+            </div>
+          </section>
+
+          <!-- Agendar y registrar -->
+          <section aria-label="Agendar y registrar" class="section">
+            <h2 class="section-title">Agendar y registrar</h2>
+
+            <div class="card" style="margin-top:0.5rem;padding:1rem;">
+              <h3 class="subhead">Agendar manual</h3>
+              <form id="manual-form" novalidate>
+                <div style="margin-top:0.75rem;">
+                  <label class="field-label" for="manual-date">Fecha</label>
+                  <input id="manual-date" class="input" type="date" aria-label="Fecha de la cita" />
+                </div>
+                <div style="margin-top:0.75rem;">
+                  <label class="field-label" for="manual-time">Hora</label>
+                  <select id="manual-time" class="input" aria-label="Hora de la cita"></select>
+                </div>
+                <div style="margin-top:0.75rem;">
+                  <label class="field-label" for="manual-service">Servicio</label>
+                  <select id="manual-service" class="input" aria-label="Servicio">
+                    <option value="corte">Corte</option>
+                    <option value="barba">Barba</option>
+                    <option value="combo">Corte + barba</option>
+                  </select>
+                </div>
+                <div style="margin-top:0.75rem;">
+                  <label class="field-label" for="manual-name">Nombre</label>
+                  <input id="manual-name" class="input" type="text" autocomplete="off" aria-label="Nombre del cliente" />
+                </div>
+                <div style="margin-top:0.75rem;">
+                  <label class="field-label" for="manual-phone">Celular (10 dígitos)</label>
+                  <input id="manual-phone" class="input" type="tel" inputmode="numeric" autocomplete="off" aria-label="Celular (10 dígitos)" />
+                </div>
+                <label class="check-row" for="manual-eyebrows">
+                  <input id="manual-eyebrows" type="checkbox" />
+                  <span>Incluye cejas (+$50)</span>
+                </label>
+                <div style="margin-top:0.75rem;">
+                  <label class="field-label" for="manual-payment">Método de pago</label>
+                  <select id="manual-payment" class="input" aria-label="Método de pago">
+                    <option value="efectivo">Efectivo</option>
+                    <option value="transferencia">Transferencia</option>
+                  </select>
+                </div>
+                <p id="manual-error" role="alert" class="error-text hidden" style="margin-top:0.75rem;"></p>
+                <button type="submit" id="manual-btn" class="btn-accent" style="margin-top:1rem;">Agendar cita</button>
+              </form>
+            </div>
+
+            <div class="card" style="margin-top:1rem;padding:1rem;">
+              <h3 class="subhead">Registrar walk-in</h3>
+              <form id="walkin-form" novalidate>
+                <div style="margin-top:0.75rem;">
+                  <label class="field-label" for="walkin-name">Nombre</label>
+                  <input id="walkin-name" class="input" type="text" autocomplete="off" aria-label="Nombre del cliente" />
+                </div>
+                <div style="margin-top:0.75rem;">
+                  <label class="field-label" for="walkin-service">Servicio</label>
+                  <select id="walkin-service" class="input" aria-label="Servicio">
+                    <option value="corte">Corte</option>
+                    <option value="barba">Barba</option>
+                    <option value="combo">Corte + barba</option>
+                  </select>
+                </div>
+                <div style="margin-top:0.75rem;">
+                  <label class="field-label" for="walkin-payment">Método de pago</label>
+                  <select id="walkin-payment" class="input" aria-label="Método de pago">
+                    <option value="efectivo">Efectivo</option>
+                    <option value="transferencia">Transferencia</option>
+                  </select>
+                </div>
+                <p id="walkin-error" role="alert" class="error-text hidden" style="margin-top:0.75rem;"></p>
+                <button type="submit" id="walkin-btn" class="btn-accent" style="margin-top:1rem;">Registrar walk-in</button>
+              </form>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============ Tarjeta de cliente fiel ============ -->
+        <section aria-label="Tarjeta de cliente fiel" class="section">
+          <h2 class="section-title">Tarjeta de cliente fiel</h2>
+
+          <!-- Buscar tarjeta -->
+          <div class="card" style="margin-top:0.5rem;padding:1rem;">
+            <h3 class="subhead">Buscar tarjeta</h3>
+            <form id="search-form" novalidate>
+              <div style="margin-top:0.75rem;">
+                <label class="field-label" for="search-query">Celular o nombre del cliente</label>
+                <input id="search-query" class="input" type="search" autocomplete="off" placeholder="Ej. 6861234567 o Juan" aria-label="Celular o nombre del cliente" />
+              </div>
+              <p id="search-error" role="alert" class="error-text hidden" style="margin-top:0.75rem;"></p>
+              <button type="submit" id="search-btn" class="btn-accent" style="margin-top:1rem;">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                Buscar
+              </button>
+            </form>
+            <p id="search-empty" class="small dim hidden" style="margin:0.75rem 0 0;">No se encontró ninguna tarjeta con ese dato. Puedes crearla abajo.</p>
+            <div id="search-results" style="margin-top:0.75rem;display:flex;flex-direction:column;gap:0.5rem;"></div>
+          </div>
+
+          <!-- Crear tarjeta -->
+          <div class="card" style="margin-top:1rem;padding:1rem;">
+            <h3 class="subhead">Crear tarjeta</h3>
+            <form id="create-form" novalidate>
+              <div style="margin-top:0.75rem;">
+                <label class="field-label" for="create-name">Nombre del cliente</label>
+                <input id="create-name" class="input" type="text" autocomplete="off" aria-label="Nombre del cliente" />
+              </div>
+              <div style="margin-top:0.75rem;">
+                <label class="field-label" for="create-phone">Celular (10 dígitos)</label>
+                <input id="create-phone" class="input" type="tel" inputmode="numeric" autocomplete="off" aria-label="Celular (10 dígitos)" />
+              </div>
+              <p id="create-error" role="alert" class="error-text hidden" style="margin-top:0.75rem;"></p>
+              <button type="submit" id="create-btn" class="btn-accent" style="margin-top:1rem;">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+                Crear tarjeta
+              </button>
+            </form>
+          </div>
+
+          <!-- Tarjeta abierta -->
+          <div id="loyalty-card" class="card hidden" style="margin-top:1rem;padding:1rem;"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ================= Modal: lista de citas (realizadas o canceladas) ================= -->
+    <div id="list-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Lista de citas">
+      <div class="modal-panel list-panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <h2 id="list-title" class="font-display" style="margin:0;font-size:1.25rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Citas</h2>
+          <button type="button" id="list-close" class="icon-btn-sm" aria-label="Cerrar lista">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div style="margin-top:0.75rem;">
+          <label class="field-label" for="list-search">Buscar cliente</label>
+          <input id="list-search" class="input" type="search" autocomplete="off" placeholder="Nombre o celular" aria-label="Buscar cliente por nombre o celular" />
+        </div>
+        <p id="list-empty" class="small dim hidden" style="padding:2.5rem 0;text-align:center;margin:0;"></p>
+        <p id="list-noresults" class="small dim hidden" style="padding:2.5rem 0;text-align:center;margin:0;">Ninguna cita coincide con tu búsqueda.</p>
+        <div id="list-groups" class="list-scroll"></div>
+      </div>
+    </div>
+
+    <!-- ================= Modal: editar cita ================= -->
+    <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Editar cita">
+      <div class="modal-panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <h2 class="font-display" style="margin:0;font-size:1.25rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Editar cita</h2>
+          <button type="button" id="edit-close" class="icon-btn-sm" aria-label="Cerrar">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <p id="edit-when" class="small dim" style="margin:0.25rem 0 0;"></p>
+        <form id="edit-form" style="margin-top:1rem;" novalidate>
+          <div>
+            <label class="field-label" for="edit-name">Nombre del cliente</label>
+            <input id="edit-name" class="input" type="text" autocomplete="off" />
+          </div>
+          <div style="margin-top:1rem;">
+            <label class="field-label" for="edit-phone">Celular (10 dígitos)</label>
+            <input id="edit-phone" class="input" type="tel" inputmode="numeric" autocomplete="off" />
+          </div>
+          <div style="margin-top:1rem;">
+            <label class="field-label" for="edit-service">Servicio</label>
+            <select id="edit-service" class="input">
+              <option value="corte">Corte</option>
+              <option value="barba">Barba</option>
+              <option value="combo">Corte + barba</option>
+            </select>
+            <p class="xsmall dim" style="margin:0.25rem 0 0;">La duración se ajusta sola al cambiar el servicio.</p>
+          </div>
+          <p id="edit-error" role="alert" class="error-text hidden" style="margin-top:0.75rem;"></p>
+          <button type="submit" id="edit-save" class="btn-accent" style="margin-top:1rem;">Guardar cambios</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= Modal: confirmar cancelación ================= -->
+    <div id="cancel-modal" class="modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-label="Confirmar cancelación">
+      <div class="modal-panel">
+        <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;color:var(--danger);flex-shrink:0;margin-top:0.25rem;" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <div>
+            <h2 class="font-display" style="margin:0;font-size:1.25rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;">Cancelar cita</h2>
+            <p id="cancel-text" style="margin:0.5rem 0 0;"></p>
+            <p id="cancel-detail" class="small dim" style="margin:0.25rem 0 0;"></p>
+            <p class="small dim" style="margin:0.5rem 0 0;">La cita quedará marcada como cancelada y dejará de sumar a las ganancias.</p>
+          </div>
+        </div>
+        <p id="cancel-error" role="alert" class="error-text hidden" style="margin-top:0.75rem;"></p>
+        <div style="margin-top:1.25rem;display:flex;gap:0.75rem;">
+          <button type="button" id="cancel-back" class="btn-outline" style="flex:1;">Volver</button>
+          <button type="button" id="cancel-confirm" class="btn-danger">Sí, cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      "use strict";
+      /* Sin zoom, como una app normal: se bloquea el pellizco (pinch),
+         el gesto de zoom de iOS y el doble toque para acercar. */
+      document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
+      document.addEventListener("gesturechange", function (e) { e.preventDefault(); }, { passive: false });
+      document.addEventListener("gestureend", function (e) { e.preventDefault(); }, { passive: false });
+      document.addEventListener("touchmove", function (e) {
+        if (e.touches && e.touches.length > 1) e.preventDefault();
+      }, { passive: false });
+      document.addEventListener("touchstart", function (e) {
+        if (e.touches && e.touches.length > 1) e.preventDefault();
+      }, { passive: false });
+      var lastTouchEnd = 0;
+      document.addEventListener("touchend", function (e) {
+        var t = e.target;
+        var interactive = t && t.closest && t.closest("button, a, input, select, textarea, [role='button']");
+        if (interactive) { lastTouchEnd = 0; return; }
+        var now = Date.now();
+        if (now - lastTouchEnd <= 300) e.preventDefault();
+        lastTouchEnd = now;
+      }, { passive: false });
+      document.addEventListener("dblclick", function (e) { e.preventDefault(); }, { passive: false });
+      document.addEventListener("wheel", function (e) {
+        if (e.ctrlKey) e.preventDefault();
+      }, { passive: false });
+      /* ============ Configuración ============
+         La página llama directo a Supabase con la clave anon pública
+         (la misma que ya usa la página de la barbería) y SOLO a las
+         funciones RPC con PIN. El PIN lo escribe el usuario al abrirla:
+         nunca va escrito en este código. */
+      var SUPABASE_URL = "https://thgvaazcmrvxxuadgvgx.supabase.co";
+      var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRoZ3ZhYXpjbXJ2eHh1YWRndmd4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM3ODQwMzIsImV4cCI6MjEwOTM2MDAzMn0.kLJczDZTQ58cR-1LhQmD8TCMBjpKlCSsdofLdN5BAzk";
+
+      var FALLBACK_PRICES = {
+        corte: { name: "Corte", price: 250 },
+        barba: { name: "Barba", price: 150 },
+        combo: { name: "Corte + barba", price: 350 },
+        cejas: { name: "Cejas", price: 50 }
+      };
+      var SERVICE_ORDER = ["corte", "barba", "combo", "cejas"];
+      var PIN_KEY = "tablero-citas-pin";
+
+      /* ============ Estado ============ */
+      var state = {
+        pin: null,
+        year: 0, month: 0,
+        prices: {},           // serviceId -> {name, price, isAddon}
+        appointments: [],
+        today: [],            // citas de hoy (siempre del mes en curso)
+        todayExpanded: false, // citas de hoy desplegadas (si no, solo 3)
+        selectedWeek: null,   // semana elegida en la gráfica
+        editingId: null,
+        cancelingId: null,
+        listView: null,       // "completed" | "canceled" | null (lista abierta)
+        listQuery: "",
+        card: null,           // tarjeta de lealtad abierta
+        cardBusy: false
+      };
+
+      function resetPrices() {
+        state.prices = {};
+        SERVICE_ORDER.forEach(function (id) {
+          state.prices[id] = {
+            name: FALLBACK_PRICES[id].name,
+            price: FALLBACK_PRICES[id].price,
+            isAddon: id === "cejas"
+          };
+        });
+      }
+      resetPrices();
+
+      /* ============ Utilidades ============ */
+      function $(id) { return document.getElementById(id); }
+      function show(el) { el.classList.remove("hidden"); }
+      function hide(el) { el.classList.add("hidden"); }
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      var moneyFmt = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", minimumFractionDigits: 0, maximumFractionDigits: 2 });
+      function money(n) { return moneyFmt.format(n); }
+      var monthFmt = new Intl.DateTimeFormat("es-MX", { month: "long", year: "numeric" });
+      var dayFmt = new Intl.DateTimeFormat("es-MX", { weekday: "long", day: "numeric", month: "long" });
+      var weekdayFmt = new Intl.DateTimeFormat("es-MX", { weekday: "long" });
+      var monthShortFmt = new Intl.DateTimeFormat("es-MX", { month: "short" });
+      function ymd(y, m, d) {
+        return y + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+      }
+      function todayStr() {
+        var n = new Date();
+        return ymd(n.getFullYear(), n.getMonth() + 1, n.getDate());
+      }
+      function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+      function formatDay(dateStr) {
+        var p = String(dateStr).split("-").map(Number);
+        return capitalize(dayFmt.format(new Date(p[0] || 1970, (p[1] || 1) - 1, p[2] || 1)));
+      }
+      function formatTime(t) {
+        var p = String(t || "").split(":").map(Number);
+        var h = p[0] || 0, min = p[1] || 0;
+        var suffix = h >= 12 ? "p. m." : "a. m.";
+        var h12 = h % 12 === 0 ? 12 : h % 12;
+        return h12 + ":" + String(min).padStart(2, "0") + " " + suffix;
+      }
+      function digitsOnly(v, max) { return String(v).replace(/\D/g, "").slice(0, max); }
+
+      var noticeTimer = null;
+      function notify(text, kind) {
+        var el = $("notice");
+        el.innerHTML = (kind === "ok"
+          ? '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);"><path d="M20 6 9 17l-5-5"/></svg>'
+          : "") + "<span>" + esc(text) + "</span>";
+        el.className = "notice" + (kind === "error" ? " err" : "");
+        show(el);
+        if (noticeTimer) clearTimeout(noticeTimer);
+        noticeTimer = setTimeout(function () { hide(el); }, 4500);
+      }
+
+      function readStoredPin() {
+        try { return sessionStorage.getItem(PIN_KEY); } catch (e) { return null; }
+      }
+      function storePin(pin) {
+        try {
+          if (pin) sessionStorage.setItem(PIN_KEY, pin);
+          else sessionStorage.removeItem(PIN_KEY);
+        } catch (e) { /* el PIN vive solo en memoria */ }
+      }
+
+      /* ============ Llamadas a Supabase (solo RPC con PIN) ============ */
+      function callRpc(name, body) {
+        var controller = ("AbortController" in window) ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
+        return fetch(SUPABASE_URL + "/rest/v1/rpc/" + name, {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body),
+          signal: controller ? controller.signal : undefined
+        }).then(function (res) {
+          if (timer) clearTimeout(timer);
+          if (res.ok) {
+            return res.json().then(function (data) {
+              return { kind: "ok", data: data };
+            }, function () { return { kind: "ok", data: null }; });
+          }
+          return res.json().then(function (parsed) {
+            var message = (parsed && parsed.message) || "";
+            var code = (parsed && parsed.code) || "";
+            if (message.indexOf("PIN incorrecto") !== -1) return { kind: "wrong_pin" };
+            if (message.indexOf("Cita no encontrada") !== -1) {
+              return { kind: "error", message: "Esa cita ya no existe o ya estaba cancelada. Actualiza el tablero." };
+            }
+            if (code === "P0001" && message) return { kind: "error", message: message.slice(0, 200) };
+            if (code === "PGRST202") {
+              return { kind: "error", message: "Esta función todavía no está disponible. Inténtalo en un momento." };
+            }
+            return { kind: "error", message: "Algo salió mal. Inténtalo de nuevo." };
+          }, function () {
+            return { kind: "error", message: "Algo salió mal. Inténtalo de nuevo." };
+          });
+        }).catch(function () {
+          if (timer) clearTimeout(timer);
+          return { kind: "error", message: "Sin conexión. Revisa tu internet e inténtalo de nuevo." };
+        });
+      }
+
+      /* ============ Bloqueo / PIN ============ */
+      function showLock(errorText) {
+        state.pin = null;
+        storePin(null);
+        hide($("dashboard"));
+        show($("lock-screen"));
+        var err = $("pin-error");
+        if (errorText) { err.textContent = errorText; show(err); } else { hide(err); }
+        $("pin").value = "";
+      }
+      function onWrongPin() { showLock("PIN incorrecto. Inténtalo de nuevo."); }
+
+      $("pin").addEventListener("input", function () {
+        this.value = digitsOnly(this.value, 4);
+      });
+      $("pin-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var value = $("pin").value;
+        var err = $("pin-error");
+        if (!/^\d{4}$/.test(value)) {
+          err.textContent = "Escribe tu PIN de 4 dígitos.";
+          show(err);
+          return;
+        }
+        hide(err);
+        state.pin = value;
+        storePin(value);
+        enterDashboard();
+      });
+      $("lock-btn").addEventListener("click", function () { showLock(null); });
+
+      function enterDashboard() {
+        hide($("lock-screen"));
+        show($("dashboard"));
+        var now = new Date();
+        state.year = now.getFullYear();
+        state.month = now.getMonth() + 1;
+        loadMonth();
+      }
+
+      /* ============ Mes: carga y cálculo ============ */
+      function loadMonth() {
+        var loading = $("month-loading"), errBox = $("month-error"), content = $("month-content");
+        show(loading); hide(errBox); hide(content);
+        $("refresh-icon").classList.add("spin");
+        updateMonthLabel();
+        callRpc("get_owner_dashboard_appointments", {
+          p_year: state.year, p_month: state.month, p_pin: state.pin
+        }).then(function (result) {
+          $("refresh-icon").classList.remove("spin");
+          hide(loading);
+          if (result.kind === "wrong_pin") { onWrongPin(); return; }
+          if (result.kind === "error") {
+            $("month-error-text").textContent = result.message;
+            show(errBox);
+            return;
+          }
+          renderMonth(Array.isArray(result.data) ? result.data : []);
+          show(content);
+          refreshToday();
+        });
+      }
+
+      function updateMonthLabel() {
+        $("month-label").textContent = capitalize(monthFmt.format(new Date(state.year, state.month - 1, 1)));
+        var now = new Date();
+        var isCurrent = state.year === now.getFullYear() && state.month === now.getMonth() + 1;
+        if (isCurrent) hide($("month-today")); else show($("month-today"));
+      }
+      function moveMonth(delta) {
+        var d = new Date(state.year, state.month - 1 + delta, 1);
+        state.year = d.getFullYear();
+        state.month = d.getMonth() + 1;
+        state.selectedWeek = null;
+        loadMonth();
+      }
+      $("month-prev").addEventListener("click", function () { moveMonth(-1); });
+      $("month-next").addEventListener("click", function () { moveMonth(1); });
+      $("month-today").addEventListener("click", function () {
+        var now = new Date();
+        state.year = now.getFullYear();
+        state.month = now.getMonth() + 1;
+        state.selectedWeek = null;
+        loadMonth();
+      });
+      $("refresh-btn").addEventListener("click", loadMonth);
+      $("month-retry").addEventListener("click", loadMonth);
+
+      /* Selector directo de mes y año (al tocar el nombre del mes) */
+      (function initMonthPicker() {
+        var monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+          "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+        var mSel = $("picker-month"), ySel = $("picker-year");
+        monthNames.forEach(function (name, i) {
+          var opt = document.createElement("option");
+          opt.value = String(i + 1);
+          opt.textContent = name;
+          mSel.appendChild(opt);
+        });
+        var thisYear = new Date().getFullYear();
+        for (var y = thisYear - 3; y <= thisYear + 2; y++) {
+          var yOpt = document.createElement("option");
+          yOpt.value = String(y);
+          yOpt.textContent = String(y);
+          ySel.appendChild(yOpt);
+        }
+        function closePicker() {
+          hide($("month-picker"));
+          $("month-label").setAttribute("aria-expanded", "false");
+        }
+        $("month-label").addEventListener("click", function () {
+          var picker = $("month-picker");
+          if (!picker.classList.contains("hidden")) { closePicker(); return; }
+          mSel.value = String(state.month);
+          // El año en curso siempre debe ser seleccionable
+          var found = false;
+          for (var i = 0; i < ySel.options.length; i++) {
+            if (Number(ySel.options[i].value) === state.year) { found = true; break; }
+          }
+          if (!found) {
+            var extra = document.createElement("option");
+            extra.value = String(state.year);
+            extra.textContent = String(state.year);
+            ySel.appendChild(extra);
+          }
+          ySel.value = String(state.year);
+          show(picker);
+          $("month-label").setAttribute("aria-expanded", "true");
+        });
+        $("picker-cancel").addEventListener("click", closePicker);
+        $("picker-go").addEventListener("click", function () {
+          state.month = Number(mSel.value) || state.month;
+          state.year = Number(ySel.value) || state.year;
+          state.selectedWeek = null;
+          closePicker();
+          loadMonth();
+        });
+      })();
+
+      function serviceInfo(id) {
+        return state.prices[id] || { name: id, price: 0 };
+      }
+      function apptPrice(row) {
+        var base = serviceInfo(row.service_id).price;
+        var extra = row.includes_eyebrows ? serviceInfo("cejas").price : 0;
+        return base + extra;
+      }
+
+      function normalizeAppts(rows) {
+        return rows.map(function (row) {
+          var pm = (row.payment_method === "efectivo" || row.payment_method === "transferencia")
+            ? row.payment_method : null;
+          return {
+            id: row.id,
+            date: row.appointment_date,
+            time: String(row.start_time || "").slice(0, 5),
+            serviceId: row.service_id,
+            serviceName: serviceInfo(row.service_id).name,
+            customerName: row.customer_name,
+            customerPhone: row.customer_phone,
+            includesEyebrows: !!row.includes_eyebrows,
+            style: row.style,
+            transferReference: (typeof row.transfer_reference === "string" && row.transfer_reference.trim() !== "")
+              ? row.transfer_reference.trim() : null,
+            canceled: row.canceled_at != null,
+            completed: row.completed_at != null,
+            completedAt: row.completed_at != null ? row.completed_at : null,
+            paymentMethod: pm,
+            isWalkin: !!row.is_walkin,
+            price: apptPrice(row)
+          };
+        }).sort(function (a, b) {
+          return a.date === b.date ? a.time.localeCompare(b.time) : a.date.localeCompare(b.date);
+        });
+      }
+
+      function apptSplit(a) {
+        var out = { efectivo: 0, transferencia: 0, pendiente: 0, total: 0 };
+        if (!a || a.canceled) return out;
+        var precio = a.price || 0;
+        var anticipo = (typeof a.transferReference === "string" && a.transferReference.trim() !== "") ? 50 : 0;
+        var resto = precio - anticipo;
+        if (resto < 0) resto = 0;
+        out.total = precio;
+        if (a.paymentMethod === "efectivo") {
+          out.efectivo += resto;
+          out.transferencia += anticipo;
+        } else if (a.paymentMethod === "transferencia") {
+          out.transferencia += resto + anticipo;
+        } else {
+          out.pendiente += resto;
+          out.transferencia += anticipo;
+        }
+        return out;
+      }
+
+      function splitSummaryText(s) {
+        var txt = "Efectivo " + money(s.efectivo) + " · Transferencia " + money(s.transferencia);
+        if (s.pendiente > 0) txt += " · Pendiente " + money(s.pendiente);
+        return txt;
+      }
+
+      /* Desglose con color por método (dorado = efectivo, verde =
+         transferencia), para que se lea claro en el detalle de la semana. */
+      function splitSummaryHtml(s) {
+        var parts = [
+          '<span style="color:var(--accent);">Efectivo ' + esc(money(s.efectivo)) + "</span>",
+          '<span style="color:var(--wa);">Transferencia ' + esc(money(s.transferencia)) + "</span>"
+        ];
+        if (s.pendiente > 0) parts.push('<span style="color:var(--dim);">Pendiente ' + esc(money(s.pendiente)) + "</span>");
+        return parts.join(' <span style="color:var(--dim);">·</span> ');
+      }
+
+      function monthSplit(appts) {
+        var total = { efectivo: 0, transferencia: 0, pendiente: 0, total: 0 };
+        (appts || []).forEach(function (a) {
+          var s = apptSplit(a);
+          total.efectivo += s.efectivo;
+          total.transferencia += s.transferencia;
+          total.pendiente += s.pendiente;
+          total.total += s.total;
+        });
+        return total;
+      }
+
+      function renderMonth(rows) {
+        var appts = normalizeAppts(rows);
+        state.appointments = appts;
+
+        var earnings = 0, completed = 0, canceled = 0, eyebrows = 0;
+        var byService = {};
+        appts.forEach(function (a) {
+          if (a.canceled) { canceled++; return; }
+          completed++;
+          earnings += a.price;
+          if (a.includesEyebrows) eyebrows++;
+          var entry = byService[a.serviceId] || { serviceId: a.serviceId, serviceName: a.serviceName, count: 0, earnings: 0 };
+          entry.count++; entry.earnings += a.price;
+          byService[a.serviceId] = entry;
+        });
+
+        $("earnings").textContent = money(earnings);
+        var splitEl = $("earnings-split");
+        if (splitEl) splitEl.textContent = splitSummaryText(monthSplit(appts));
+        $("completed-count").textContent = completed;
+        $("canceled-count").textContent = canceled;
+
+        // Servicios
+        var list = $("services-list");
+        var totals = Object.keys(byService).map(function (k) { return byService[k]; })
+          .sort(function (a, b) { return b.earnings - a.earnings; });
+        if (totals.length === 0 && eyebrows === 0) {
+          show($("services-empty")); list.innerHTML = "";
+        } else {
+          hide($("services-empty"));
+          var html = totals.map(function (s) {
+            return '<li style="display:flex;align-items:center;justify-content:space-between;padding:0.75rem 0;">' +
+              '<span>' + esc(s.serviceName) + '</span>' +
+              '<span class="small dim">' + s.count + (s.count === 1 ? " cita" : " citas") + ' · ' +
+              '<span class="font-display" style="font-size:1rem;color:var(--accent);">' + esc(money(s.earnings)) + '</span></span></li>';
+          }).join("");
+          if (eyebrows > 0) {
+            html += '<li style="display:flex;align-items:center;justify-content:space-between;padding:0.75rem 0;">' +
+              '<span>Cejas</span>' +
+              '<span class="small dim">' + eyebrows + (eyebrows === 1 ? " adicional" : " adicionales") + ' (incluidas en los servicios)</span></li>';
+          }
+          list.innerHTML = html;
+        }
+
+        renderPrices();
+        renderAppointments(appts);
+        renderWeekChart(appts);
+      }
+
+      /* ============ Precios ============ */
+      function renderPrices() {
+        var box = $("prices-list");
+        box.innerHTML = "";
+        SERVICE_ORDER.forEach(function (id, idx) {
+          var p = state.prices[id];
+          var row = document.createElement("div");
+          row.style.padding = "0.75rem 0";
+          if (idx > 0) row.style.borderTop = "1px solid var(--border)";
+          row.innerHTML =
+            '<div style="display:flex;align-items:center;gap:0.75rem;">' +
+              '<div style="flex:1;min-width:0;">' +
+                '<p style="margin:0;line-height:1.25;">' + esc(p.name) + '</p>' +
+                '<p class="xsmall dim" style="margin:0;">' + (p.isAddon ? "Adicional por cita" : "Precio actual") + ': ' + esc(money(p.price)) + '</p>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:0.5rem;">' +
+                '<span class="dim">$</span>' +
+                '<input type="number" inputmode="decimal" min="0" step="any" aria-label="Precio de ' + esc(p.name) + '" value="' + p.price + '" />' +
+                '<button type="button">Guardar</button>' +
+              '</div>' +
+            '</div>' +
+            '<p class="error-text hidden" role="alert" style="margin:0.25rem 0 0;text-align:right;font-size:0.75rem;"></p>';
+          var input = row.querySelector("input");
+          input.className = "price-input";
+          var btn = row.querySelector("button");
+          btn.className = "price-save";
+          btn.disabled = true;
+          var errEl = row.querySelector("[role='alert']");
+          input.addEventListener("input", function () {
+            var parsed = Number(input.value);
+            var valid = input.value.trim() !== "" && isFinite(parsed) && parsed > 0;
+            btn.disabled = !(valid && parsed !== p.price);
+            hide(errEl);
+          });
+          btn.addEventListener("click", function () {
+            var parsed = Number(input.value);
+            if (!(input.value.trim() !== "" && isFinite(parsed) && parsed > 0)) {
+              errEl.textContent = "El precio debe ser mayor que 0.";
+              show(errEl);
+              return;
+            }
+            btn.disabled = true;
+            btn.textContent = "…";
+            callRpc("update_service_price", { p_service_id: id, p_price: parsed, p_pin: state.pin }).then(function (result) {
+              btn.textContent = "Guardar";
+              if (result.kind === "wrong_pin") { onWrongPin(); return; }
+              if (result.kind === "error") {
+                errEl.textContent = result.message;
+                show(errEl);
+                btn.disabled = false;
+                return;
+              }
+              state.prices[id].price = parsed;
+              notify("Precio de " + p.name + " guardado: " + money(parsed) + ".", "ok");
+              loadMonth();
+            });
+          });
+          box.appendChild(row);
+        });
+      }
+
+      /* ============ Citas ============ */
+      var ICON_PHONE = '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+      var ICON_WA = '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--wa);"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
+      var ICON_PENCIL = '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>';
+      var ICON_BAN = '<svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>';
+
+      function renderAppointments() {
+        // Si una lista está abierta, se refresca con los datos nuevos
+        if (state.listView) renderList();
+      }
+
+      /* ============ Citas de hoy ============
+         Siempre muestran el día en curso, aunque el tablero esté viendo
+         otro mes: si el mes en pantalla no es el actual, se pide el mes
+         actual aparte con la misma función del tablero. */
+      function refreshToday() {
+        var now = new Date();
+        $("today-date").textContent = capitalize(dayFmt.format(now));
+        if (state.year === now.getFullYear() && state.month === now.getMonth() + 1) {
+          renderToday(state.appointments);
+          return;
+        }
+        show($("today-loading"));
+        hide($("today-error"));
+        hide($("today-empty"));
+        hide($("today-list"));
+        hide($("today-toggle"));
+        callRpc("get_owner_dashboard_appointments", {
+          p_year: now.getFullYear(), p_month: now.getMonth() + 1, p_pin: state.pin
+        }).then(function (result) {
+          if (result.kind === "wrong_pin") { onWrongPin(); return; }
+          if (result.kind === "error") {
+            hide($("today-loading"));
+            show($("today-error"));
+            return;
+          }
+          renderToday(normalizeAppts(Array.isArray(result.data) ? result.data : []));
+        });
+      }
+
+      function renderToday(monthAppts) {
+        var t = todayStr();
+        // Primero las próximas: las que aún no empiezan, de la más
+        // cercana a la más lejana. Después las que ya pasaron, en
+        // orden de hora. Ej.: si es la 1 p. m. y hay citas a las
+        // 2 p. m. y a las 4 p. m., arriba va la de las 2 y luego la de las 4.
+        var now = new Date();
+        var nowMinutes = now.getHours() * 60 + now.getMinutes();
+        function timeMinutes(a) {
+          var p = String(a.time || "").split(":").map(Number);
+          return (p[0] || 0) * 60 + (p[1] || 0);
+        }
+        var todays = monthAppts.filter(function (a) { return a.date === t; });
+        var upcoming = todays.filter(function (a) { return timeMinutes(a) >= nowMinutes; })
+          .sort(function (a, b) { return a.time.localeCompare(b.time); });
+        var past = todays.filter(function (a) { return timeMinutes(a) < nowMinutes; })
+          .sort(function (a, b) { return a.time.localeCompare(b.time); });
+        var list = upcoming.concat(past);
+        state.today = list;
+        hide($("today-loading"));
+        hide($("today-error"));
+        var ul = $("today-list");
+        var toggle = $("today-toggle");
+        ul.innerHTML = "";
+        if (list.length === 0) {
+          hide(ul);
+          hide(toggle);
+          show($("today-empty"));
+          return;
+        }
+        hide($("today-empty"));
+        // Por defecto solo se ven las 3 primeras; el botón despliega el resto.
+        var visible = state.todayExpanded ? list : list.slice(0, 3);
+        visible.forEach(function (a) { ul.appendChild(apptRow(a)); });
+        show(ul);
+        if (list.length > 3) {
+          toggle.textContent = state.todayExpanded ? "Mostrar menos" : "Mostrar citas";
+          show(toggle);
+        } else {
+          hide(toggle);
+        }
+      }
+
+      $("today-toggle").addEventListener("click", function () {
+        state.todayExpanded = !state.todayExpanded;
+        renderToday(state.today);
+      });
+
+      /* ============ Gráfica de ganancias por semana ============
+         Barras SVG hechas a mano: una por semana del mes en pantalla
+         (semanas de lunes a sábado: el domingo la barbería está
+         cerrada y ese día no aparece en la gráfica ni en el detalle).
+         Cada semana natural del mes tiene su barra (4 o 5 según cómo
+         caiga el calendario); como cada día del mes cae en una sola
+         semana, la suma de las barras cuadra con las ganancias del
+         mes. Al tocar una barra, abajo se desglosa esa semana día por
+         día: día de la semana, fecha y cuánto se ganó ese día. Solo
+         suman las citas no canceladas, igual que el total de
+         ganancias del mes. */
+      function monthWeeks(year, month) {
+        var first = new Date(year, month - 1, 1);
+        var daysInMonth = new Date(year, month, 0).getDate();
+        var offset = (first.getDay() + 6) % 7; // lunes = 0
+        var count = Math.ceil((offset + daysInMonth) / 7);
+        var weeks = [];
+        for (var w = 0; w < count; w++) {
+          var start = w * 7 - offset + 1;
+          var days = [];
+          for (var d = Math.max(start, 1); d <= Math.min(start + 6, daysInMonth); d++) {
+            // El domingo no entra: es el día que la barbería cierra.
+            if (new Date(year, month - 1, d).getDay() !== 0) days.push(d);
+          }
+          if (days.length > 0) weeks.push({ days: days });
+        }
+        return weeks;
+      }
+
+      function weekRangeLabel(year, month, week) {
+        var firstDay = week.days[0];
+        var lastDay = week.days[week.days.length - 1];
+        var mName = monthShortFmt.format(new Date(year, month - 1, 1)).replace(".", "");
+        return firstDay === lastDay
+          ? firstDay + " de " + mName
+          : firstDay + "–" + lastDay + " de " + mName;
+      }
+
+      function renderWeekChart(appts) {
+        var year = state.year, month = state.month;
+        var weeks = monthWeeks(year, month);
+        // Ganancias por día (solo citas no canceladas), divididas por método
+        var byDay = {};
+        appts.forEach(function (a) {
+          if (a.canceled) return;
+          var s = apptSplit(a);
+          var cur = byDay[a.date] || { efectivo: 0, transferencia: 0, pendiente: 0, total: 0 };
+          cur.efectivo += s.efectivo;
+          cur.transferencia += s.transferencia;
+          cur.pendiente += s.pendiente;
+          cur.total += s.total;
+          byDay[a.date] = cur;
+        });
+        weeks.forEach(function (w) {
+          w.total = 0;
+          w.efectivo = 0;
+          w.transferencia = 0;
+          w.pendiente = 0;
+          w.dayData = w.days.map(function (d) {
+            var ds = ymd(year, month, d);
+            var dd = byDay[ds] || { efectivo: 0, transferencia: 0, pendiente: 0, total: 0 };
+            var earn = dd.total;
+            w.total += earn;
+            w.efectivo += dd.efectivo;
+            w.transferencia += dd.transferencia;
+            w.pendiente += dd.pendiente;
+            return { day: d, dateStr: ds, earnings: earn, efectivo: dd.efectivo, transferencia: dd.transferencia, pendiente: dd.pendiente };
+          });
+        });
+
+        // Semana elegida: se conserva si sigue siendo válida; si no, la
+        // semana de hoy cuando se ve el mes actual, o la primera.
+        var sel = state.selectedWeek;
+        if (typeof sel !== "number" || sel < 0 || sel >= weeks.length) {
+          sel = 0;
+          var now = new Date();
+          if (year === now.getFullYear() && month === now.getMonth() + 1) {
+            var todayDate = ymd(year, month, now.getDate());
+            for (var i = 0; i < weeks.length; i++) {
+              var hit = weeks[i].dayData.some(function (dd) { return dd.dateStr === todayDate; });
+              if (hit) { sel = i; break; }
+            }
+          }
+          state.selectedWeek = sel;
+        }
+
+        var max = 0;
+        weeks.forEach(function (w) { if (w.total > max) max = w.total; });
+
+        var W = 340, plotH = 110, topPad = 22, labelH = 34;
+        var H = topPad + plotH + labelH;
+        var slot = W / weeks.length;
+        var barW = Math.min(46, slot - 14);
+        var baseY = topPad + plotH;
+        var parts = [];
+        parts.push('<svg class="week-chart-svg" viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="Ganancias por semana del mes">');
+        weeks.forEach(function (w, i) {
+          var cx = slot * i + slot / 2;
+          var h = max > 0 ? Math.round((w.total / max) * plotH) : 0;
+          if (w.total > 0 && h < 3) h = 3;
+          var x = cx - barW / 2;
+          var y = baseY - h;
+          var isSel = i === sel;
+          var range = weekRangeLabel(year, month, w);
+          var aria = "Semana del " + range + ": " + money(w.total) + ". Ver el detalle por día.";
+          // Barras apiladas: efectivo abajo (dorado), transferencia en medio (verde), pendiente arriba (marrón)
+          var segs = [];
+          if (w.total > 0) {
+            var hEf = Math.round(h * (w.efectivo / w.total));
+            var hTr = Math.round(h * (w.transferencia / w.total));
+            var hPe = Math.max(0, h - hEf - hTr);
+            // Ajuste si pendiente es 0: que efectivo+transferencia sumen h
+            if (w.pendiente === 0) { hPe = 0; hTr = h - hEf; }
+            var curY = baseY;
+            if (hEf > 0) { curY -= hEf; segs.push('<rect class="week-bar" x="' + x + '" y="' + curY + '" width="' + barW + '" height="' + hEf + '" fill="var(--accent)"></rect>'); }
+            if (hTr > 0) { curY -= hTr; segs.push('<rect class="week-bar" x="' + x + '" y="' + curY + '" width="' + barW + '" height="' + hTr + '" fill="var(--wa)"></rect>'); }
+            if (hPe > 0) { curY -= hPe; segs.push('<rect class="week-bar" x="' + x + '" y="' + curY + '" width="' + barW + '" height="' + hPe + '" fill="#6b5c33"></rect>'); }
+            if (segs.length === 0) segs.push('<rect class="week-bar" x="' + x + '" y="' + y + '" width="' + barW + '" height="' + Math.max(h, 2) + '" rx="4" fill="var(--accent)"></rect>');
+          } else {
+            segs.push('<rect class="week-bar" x="' + x + '" y="' + (baseY - 2) + '" width="' + barW + '" height="2" rx="4" fill="#6b5c33"></rect>');
+          }
+          parts.push(
+            '<g class="week-bar-group" data-week="' + i + '" role="button" tabindex="0" aria-pressed="' + (isSel ? "true" : "false") + '" aria-label="' + esc(aria) + '">' +
+              '<rect x="' + (slot * i + 2) + '" y="0" width="' + (slot - 4) + '" height="' + H + '" fill="transparent"></rect>' +
+              '<text x="' + cx + '" y="' + (y - 6) + '" text-anchor="middle" font-size="11" font-weight="600" fill="' + (isSel ? "var(--accent)" : "var(--dim)") + '">' + esc(money(w.total)) + "</text>" +
+              segs.join("") +
+              '<text x="' + cx + '" y="' + (baseY + 16) + '" text-anchor="middle" font-size="11" fill="' + (isSel ? "var(--text)" : "var(--dim)") + '">Sem ' + (i + 1) + "</text>" +
+              '<text x="' + cx + '" y="' + (baseY + 29) + '" text-anchor="middle" font-size="9.5" fill="var(--dim)">' + esc(range) + "</text>" +
+            "</g>"
+          );
+        });
+        parts.push('<line x1="0" y1="' + baseY + '" x2="' + W + '" y2="' + baseY + '" stroke="var(--border)" stroke-width="1"></line>');
+        parts.push("</svg>");
+        var chartBox = $("week-chart");
+        chartBox.innerHTML = parts.join("");
+        var groups = chartBox.querySelectorAll(".week-bar-group");
+        for (var gi = 0; gi < groups.length; gi++) {
+          (function (g) {
+            function pick() {
+              state.selectedWeek = Number(g.getAttribute("data-week"));
+              renderWeekChart(state.appointments);
+            }
+            g.addEventListener("click", pick);
+            g.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); }
+            });
+          })(groups[gi]);
+        }
+
+        renderWeekDetail(weeks[sel], year, month, sel);
+      }
+
+      function renderWeekDetail(week, year, month, idx) {
+        var box = $("week-detail");
+        if (!week) { box.innerHTML = ""; return; }
+        var rows = week.dayData.map(function (dd) {
+          var p = dd.dateStr.split("-").map(Number);
+          var dObj = new Date(p[0], p[1] - 1, p[2]);
+          var isToday = dd.dateStr === todayStr();
+          var splitHtml = "";
+          if (dd.earnings > 0) {
+            splitHtml = splitSummaryHtml({ efectivo: dd.efectivo || 0, transferencia: dd.transferencia || 0, pendiente: dd.pendiente || 0 });
+          }
+          return '<li class="week-day-row">' +
+            '<span style="min-width:0;">' + capitalize(weekdayFmt.format(dObj)) + " " + dd.day + (isToday ? ' <span class="xsmall" style="color:var(--accent);">(hoy)</span>' : "") +
+            (splitHtml ? '<span class="small" style="display:block;margin-top:0.125rem;font-weight:500;">' + splitHtml + "</span>" : "") + "</span>" +
+            '<span class="font-display" style="font-size:1rem;flex-shrink:0;' + (dd.earnings > 0 ? "color:var(--accent);" : "color:var(--dim);") + '">' + esc(money(dd.earnings)) + "</span></li>";
+        }).join("");
+        box.innerHTML =
+          '<div style="border-top:1px solid var(--border);margin-top:0.75rem;padding-top:0.75rem;">' +
+            (week.total > 0 ?
+              '<div style="display:flex;align-items:baseline;justify-content:flex-end;gap:0.75rem;">' +
+                '<span class="font-display" style="font-size:1.125rem;font-weight:600;color:var(--accent);">' + esc(money(week.total)) + "</span>" +
+              "</div>" : "") +
+            (week.total > 0 ? '<p class="small" style="margin:0.375rem 0 0;font-weight:500;">' + splitSummaryHtml(week) + "</p>" : "") +
+            '<ul class="divider-list" style="margin-top:0.25rem;">' + rows + "</ul>" +
+          "</div>";
+      }
+
+      function renderApptGroups(appts, groupsBox) {
+        groupsBox.innerHTML = "";
+        var groups = [];
+        appts.forEach(function (a) {
+          var last = groups[groups.length - 1];
+          if (last && last.date === a.date) last.items.push(a);
+          else groups.push({ date: a.date, items: [a] });
+        });
+
+        groups.forEach(function (g) {
+          var wrap = document.createElement("div");
+          wrap.style.marginTop = "1rem";
+          var title = document.createElement("h3");
+          title.className = "day-title";
+          title.textContent = formatDay(g.date);
+          wrap.appendChild(title);
+          var ul = document.createElement("ul");
+          ul.className = "divider-list card";
+          ul.style.marginTop = "0.25rem";
+          g.items.forEach(function (a) { ul.appendChild(apptRow(a)); });
+          wrap.appendChild(ul);
+          groupsBox.appendChild(wrap);
+        });
+      }
+
+      /* ============ Lista de citas en recuadro aparte ============
+         Las listas no se pintan en la página principal: cada número del
+         resumen de ganancias abre este recuadro con SOLO la lista
+         elegida, con buscador por nombre o celular para encontrar a un
+         cliente sin bajar por toda la lista del mes. */
+      function openList(kind) {
+        state.listView = kind;
+        state.listQuery = "";
+        $("list-search").value = "";
+        $("list-title").textContent = kind === "canceled" ? "Citas canceladas" : "Citas realizadas";
+        renderList();
+        show($("list-modal"));
+      }
+      function closeList() {
+        hide($("list-modal"));
+        state.listView = null;
+      }
+      function renderList() {
+        if (!state.listView) return;
+        var wantCanceled = state.listView === "canceled";
+        var all = state.appointments.filter(function (a) { return a.canceled === wantCanceled; });
+        var q = state.listQuery.trim().toLowerCase();
+        var qDigits = q.replace(/\D/g, "");
+        var filtered = q === "" ? all : all.filter(function (a) {
+          if (String(a.customerName || "").toLowerCase().indexOf(q) !== -1) return true;
+          return qDigits !== "" && digitsOnly(a.customerPhone, 15).indexOf(qDigits) !== -1;
+        });
+        var groupsBox = $("list-groups");
+        if (all.length === 0) {
+          groupsBox.innerHTML = "";
+          $("list-empty").textContent = wantCanceled
+            ? "No hay citas canceladas en este mes."
+            : "No hay citas realizadas en este mes.";
+          show($("list-empty"));
+          hide($("list-noresults"));
+          return;
+        }
+        hide($("list-empty"));
+        if (filtered.length === 0) {
+          groupsBox.innerHTML = "";
+          show($("list-noresults"));
+          return;
+        }
+        hide($("list-noresults"));
+        renderApptGroups(filtered, groupsBox);
+      }
+      $("stat-completed").addEventListener("click", function () { openList("completed"); });
+      $("stat-canceled").addEventListener("click", function () { openList("canceled"); });
+      $("list-close").addEventListener("click", closeList);
+      $("list-modal").addEventListener("click", function (e) { if (e.target === this) closeList(); });
+      $("list-search").addEventListener("input", function () {
+        state.listQuery = this.value;
+        renderList();
+      });
+
+      function apptRow(a) {
+        var li = document.createElement("li");
+        li.className = "appt-row" + (a.canceled ? " canceled" : "");
+        var serviceLine = a.serviceName + (a.includesEyebrows ? " + Cejas" : "") + (a.style ? " · Estilo: " + a.style : "");
+        var html =
+          '<div style="display:flex;align-items:flex-start;gap:0.75rem;">' +
+            '<div class="appt-time">' +
+              '<p class="font-display" style="margin:0;font-size:1rem;line-height:1.25;font-weight:600;white-space:nowrap;color:var(--accent);">' + esc(formatTime(a.time)) + '</p>' +
+              '<p class="xsmall dim" style="margin:0;">' + esc(money(a.price)) + '</p>' +
+            '</div>' +
+            '<div style="flex:1;min-width:0;">' +
+              '<p style="margin:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(a.customerName) + '</p>' +
+              '<p class="small dim" style="margin:0;">' + esc(serviceLine) + '</p>';
+        if (typeof a.transferReference === "string" && a.transferReference.trim() !== "") {
+          html += '<p class="small dim" style="margin:0;">Folio: ' + esc(a.transferReference.trim()) + '</p>';
+        }
+        // Etiquetas: Walk-in, Terminada y método de pago
+        var tags = [];
+        if (a.isWalkin) tags.push('<span class="tag tag-walkin">Walk-in</span>');
+        if (a.completed) tags.push('<span class="tag tag-done">Terminada</span>');
+        if (!a.canceled) {
+          if (a.paymentMethod === "efectivo") tags.push('<span class="tag tag-pay-efectivo">Efectivo</span>');
+          else if (a.paymentMethod === "transferencia") tags.push('<span class="tag tag-pay-transferencia">Transferencia</span>');
+          else tags.push('<span class="tag tag-pay-pendiente">Pendiente</span>');
+        }
+        if (tags.length > 0) {
+          html += '<div class="tags-row">' + tags.join("") + '</div>';
+        }
+        if (a.canceled) {
+          html += '<span class="badge-canceled">Cancelada</span>';
+        } else if (!a.isWalkin && a.customerPhone) {
+          html += '<div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.5rem;">' +
+            '<a class="pill-btn" href="tel:' + esc(a.customerPhone) + '" aria-label="Llamar a ' + esc(a.customerName) + '">' + ICON_PHONE + esc(a.customerPhone) + '</a>' +
+            '<a class="pill-btn" href="https://wa.me/52' + esc(digitsOnly(a.customerPhone, 15)) + '" target="_blank" rel="noreferrer" aria-label="WhatsApp a ' + esc(a.customerName) + '">' + ICON_WA + 'WhatsApp</a>' +
+          '</div>';
+        }
+        html += '</div></div>';
+        li.innerHTML = html;
+        if (!a.canceled) {
+          var actions = document.createElement("div");
+          actions.className = "appt-actions";
+          if (!a.completed) {
+            var finishBtn = document.createElement("button");
+            finishBtn.type = "button";
+            finishBtn.className = "text-btn";
+            finishBtn.style.color = "var(--wa)";
+            finishBtn.setAttribute("aria-label", "Terminar corte de " + a.customerName);
+            finishBtn.textContent = "Terminar corte";
+            finishBtn.addEventListener("click", function () { toggleFinishBox(li, a); });
+            actions.appendChild(finishBtn);
+          }
+          if (!a.isWalkin) {
+            var editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.className = "text-btn";
+            editBtn.style.color = "var(--accent)";
+            editBtn.setAttribute("aria-label", "Editar cita de " + a.customerName);
+            editBtn.innerHTML = ICON_PENCIL + "Editar";
+            editBtn.addEventListener("click", function () { openEdit(a); });
+            actions.appendChild(editBtn);
+          }
+          var cancelBtn = document.createElement("button");
+          cancelBtn.type = "button";
+          cancelBtn.className = "text-btn";
+          cancelBtn.style.color = "var(--danger)";
+          cancelBtn.setAttribute("aria-label", "Cancelar cita de " + a.customerName);
+          cancelBtn.innerHTML = ICON_BAN + "Cancelar";
+          cancelBtn.addEventListener("click", function () { openCancel(a); });
+          actions.appendChild(cancelBtn);
+          li.appendChild(actions);
+        }
+        return li;
+      }
+
+      function toggleFinishBox(li, a) {
+        var existing = li.querySelector(".finish-box");
+        if (existing) { existing.remove(); return; }
+        // Cerrar otros recuadros abiertos en la misma lista
+        var parent = li.parentElement;
+        if (parent) {
+          var others = parent.querySelectorAll(".finish-box");
+          for (var i = 0; i < others.length; i++) others[i].remove();
+        }
+        var anticipo = (typeof a.transferReference === "string" && a.transferReference.trim() !== "") ? 50 : 0;
+        var resto = (a.price || 0) - anticipo;
+        if (resto < 0) resto = 0;
+        var box = document.createElement("div");
+        box.className = "finish-box";
+        box.innerHTML =
+          '<p style="margin:0;font-weight:600;">¿Cómo pagó el resto?</p>' +
+          '<p class="small dim" style="margin:0.25rem 0 0;">Resto: <strong style="color:var(--text);">' + esc(money(resto)) + '</strong>' +
+          (anticipo > 0 ? ' <span>(anticipo de ' + esc(money(anticipo)) + ' ya entró por transferencia)</span>' : '') + '</p>' +
+          '<p class="error-text hidden" role="alert" style="margin-top:0.5rem;"></p>' +
+          '<div style="display:flex;gap:0.5rem;margin-top:0.75rem;flex-wrap:wrap;">' +
+            '<button type="button" class="btn-accent finish-efectivo" style="flex:1;width:auto;padding:0.625rem;">Efectivo</button>' +
+            '<button type="button" class="btn-outline finish-transferencia" style="flex:1;width:auto;padding:0.625rem;border-color:var(--wa);color:var(--wa);">Transferencia</button>' +
+            '<button type="button" class="btn-outline finish-volver" style="flex:1;width:auto;padding:0.625rem;">Volver</button>' +
+          '</div>';
+        li.appendChild(box);
+        var errEl = box.querySelector("[role='alert']");
+        box.querySelector(".finish-volver").addEventListener("click", function () { box.remove(); });
+        function doFinish(method) {
+          var btns = box.querySelectorAll("button");
+          for (var b = 0; b < btns.length; b++) btns[b].disabled = true;
+          hide(errEl);
+          callRpc("finish_appointment", { p_id: a.id, p_pin: state.pin, p_payment_method: method }).then(function (result) {
+            if (result.kind === "wrong_pin") { onWrongPin(); return; }
+            if (result.kind === "error") {
+              errEl.textContent = result.message;
+              show(errEl);
+              for (var b2 = 0; b2 < btns.length; b2++) btns[b2].disabled = false;
+              return;
+            }
+            notify("Corte terminado.", "ok");
+            loadMonth();
+          });
+        }
+        box.querySelector(".finish-efectivo").addEventListener("click", function () { doFinish("efectivo"); });
+        box.querySelector(".finish-transferencia").addEventListener("click", function () { doFinish("transferencia"); });
+      }
+
+      /* ============ Editar cita ============ */
+      function findAppt(id) {
+        var pools = [state.appointments, state.today];
+        for (var p = 0; p < pools.length; p++) {
+          for (var i = 0; i < pools[p].length; i++) {
+            if (pools[p][i].id === id) return pools[p][i];
+          }
+        }
+        return null;
+      }
+      function openEdit(a) {
+        state.editingId = a.id;
+        $("edit-when").textContent = formatDay(a.date) + " · " + formatTime(a.time);
+        $("edit-name").value = a.customerName;
+        $("edit-phone").value = a.customerPhone;
+        $("edit-service").value = a.serviceId;
+        hide($("edit-error"));
+        show($("edit-modal"));
+      }
+      function closeEdit() { hide($("edit-modal")); state.editingId = null; }
+      $("edit-close").addEventListener("click", closeEdit);
+      $("edit-modal").addEventListener("click", function (e) { if (e.target === this) closeEdit(); });
+      $("edit-phone").addEventListener("input", function () { this.value = digitsOnly(this.value, 10); });
+      $("edit-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var a = findAppt(state.editingId);
+        if (!a) { closeEdit(); return; }
+        var name = $("edit-name").value.trim();
+        var phone = $("edit-phone").value;
+        var serviceId = $("edit-service").value;
+        var err = $("edit-error");
+        if (!name) { err.textContent = "El nombre no puede ir vacío."; show(err); return; }
+        if (!/^\d{10}$/.test(phone)) { err.textContent = "El celular debe tener 10 dígitos."; show(err); return; }
+        hide(err);
+        var btn = $("edit-save");
+        btn.disabled = true; btn.textContent = "Guardando…";
+        callRpc("update_owner_appointment", {
+          p_id: a.id, p_customer_name: name, p_customer_phone: phone,
+          p_service_id: serviceId, p_pin: state.pin
+        }).then(function (result) {
+          btn.disabled = false; btn.textContent = "Guardar cambios";
+          if (result.kind === "wrong_pin") { closeEdit(); onWrongPin(); return; }
+          if (result.kind === "error") { err.textContent = result.message; show(err); return; }
+          closeEdit();
+          notify("Cita actualizada.", "ok");
+          loadMonth();
+        });
+      });
+
+      /* ============ Cancelar cita ============ */
+      function openCancel(a) {
+        state.cancelingId = a.id;
+        $("cancel-text").innerHTML = "¿Cancelar la cita de <strong>" + esc(a.customerName) + "</strong>?";
+        $("cancel-detail").textContent = a.serviceName + " · " + formatDay(a.date) + " · " + formatTime(a.time);
+        hide($("cancel-error"));
+        show($("cancel-modal"));
+      }
+      function closeCancel() { hide($("cancel-modal")); state.cancelingId = null; }
+      $("cancel-back").addEventListener("click", closeCancel);
+      $("cancel-modal").addEventListener("click", function (e) { if (e.target === this) closeCancel(); });
+      $("cancel-confirm").addEventListener("click", function () {
+        var a = findAppt(state.cancelingId);
+        if (!a) { closeCancel(); return; }
+        var err = $("cancel-error");
+        hide(err);
+        var btn = $("cancel-confirm");
+        btn.disabled = true; btn.textContent = "Cancelando…";
+        callRpc("cancel_owner_appointment", { p_id: a.id, p_pin: state.pin }).then(function (result) {
+          btn.disabled = false; btn.textContent = "Sí, cancelar";
+          if (result.kind === "wrong_pin") { closeCancel(); onWrongPin(); return; }
+          if (result.kind === "error") { err.textContent = result.message; show(err); return; }
+          closeCancel();
+          notify("Cita de " + a.customerName + " cancelada.", "ok");
+          loadMonth();
+        });
+      });
+
+      /* ============ Agendar manual y walk-in ============ */
+      (function initManualWalkin() {
+        // Hora: intervalos de 15 min de 10:00 a 19:45
+        var timeSel = $("manual-time");
+        if (timeSel) {
+          for (var h = 10; h <= 19; h++) {
+            for (var m = 0; m < 60; m += 15) {
+              var val = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+              var opt = document.createElement("option");
+              opt.value = val;
+              opt.textContent = formatTime(val);
+              timeSel.appendChild(opt);
+            }
+          }
+        }
+        function resetManualDate() {
+          var dateInput = $("manual-date");
+          if (!dateInput) return;
+          var now = new Date();
+          var today = ymd(now.getFullYear(), now.getMonth() + 1, now.getDate());
+          var maxDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 60);
+          var maxStr = ymd(maxDate.getFullYear(), maxDate.getMonth() + 1, maxDate.getDate());
+          dateInput.min = today;
+          dateInput.max = maxStr;
+          if (!dateInput.value) dateInput.value = today;
+        }
+        resetManualDate();
+        setInterval(resetManualDate, 60000);
+
+        var manualPhone = $("manual-phone");
+        if (manualPhone) manualPhone.addEventListener("input", function () { this.value = digitsOnly(this.value, 10); });
+
+        var manualForm = $("manual-form");
+        if (manualForm) manualForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var err = $("manual-error");
+          var dateVal = $("manual-date").value;
+          var timeVal = $("manual-time").value;
+          var serviceId = $("manual-service").value;
+          var name = $("manual-name").value.trim();
+          var phone = $("manual-phone").value;
+          var eyebrows = $("manual-eyebrows").checked;
+          var payment = $("manual-payment").value;
+          if (!dateVal) { err.textContent = "Elige la fecha."; show(err); return; }
+          if (!timeVal) { err.textContent = "Elige la hora."; show(err); return; }
+          if (!name) { err.textContent = "Escribe el nombre del cliente."; show(err); return; }
+          if (!/^\d{10}$/.test(phone)) { err.textContent = "El celular debe tener 10 dígitos."; show(err); return; }
+          if (payment !== "efectivo" && payment !== "transferencia") { err.textContent = "Elige el método de pago."; show(err); return; }
+          hide(err);
+          var btn = $("manual-btn");
+          btn.disabled = true; btn.textContent = "Agendando…";
+          callRpc("create_manual_appointment", {
+            p_pin: state.pin,
+            p_service_id: serviceId,
+            p_date: dateVal,
+            p_start_time: timeVal + ":00",
+            p_customer_name: name,
+            p_customer_phone: phone,
+            p_includes_eyebrows: eyebrows,
+            p_payment_method: payment
+          }).then(function (result) {
+            btn.disabled = false; btn.textContent = "Agendar cita";
+            if (result.kind === "wrong_pin") { onWrongPin(); return; }
+            if (result.kind === "error") { err.textContent = result.message; show(err); return; }
+            $("manual-name").value = "";
+            $("manual-phone").value = "";
+            $("manual-eyebrows").checked = false;
+            notify("Cita agendada.", "ok");
+            loadMonth();
+          });
+        });
+
+        var walkinForm = $("walkin-form");
+        if (walkinForm) walkinForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var err = $("walkin-error");
+          var name = $("walkin-name").value.trim();
+          var serviceId = $("walkin-service").value;
+          var payment = $("walkin-payment").value;
+          if (!name) { err.textContent = "Escribe el nombre del cliente."; show(err); return; }
+          if (payment !== "efectivo" && payment !== "transferencia") { err.textContent = "Elige el método de pago."; show(err); return; }
+          hide(err);
+          var btn = $("walkin-btn");
+          btn.disabled = true; btn.textContent = "Registrando…";
+          callRpc("create_walkin", {
+            p_pin: state.pin,
+            p_customer_name: name,
+            p_service_id: serviceId,
+            p_payment_method: payment
+          }).then(function (result) {
+            btn.disabled = false; btn.textContent = "Registrar walk-in";
+            if (result.kind === "wrong_pin") { onWrongPin(); return; }
+            if (result.kind === "error") { err.textContent = result.message; show(err); return; }
+            $("walkin-name").value = "";
+            notify("Walk-in registrado.", "ok");
+            loadMonth();
+          });
+        });
+      })();
+
+      /* ============ Tarjeta de cliente fiel ============ */
+      function pickString(obj, keys) {
+        if (!obj) return null;
+        for (var i = 0; i < keys.length; i++) {
+          var v = obj[keys[i]];
+          if (typeof v === "string" && v !== "") return v;
+          if (typeof v === "number") return String(v);
+        }
+        return null;
+      }
+      function pickNumber(obj, keys) {
+        if (!obj) return 0;
+        for (var i = 0; i < keys.length; i++) {
+          var v = obj[keys[i]];
+          if (typeof v === "number" && isFinite(v)) return v;
+          if (typeof v === "string" && v.trim() !== "" && isFinite(Number(v))) return Number(v);
+        }
+        return 0;
+      }
+      // Los RPC de lealtad pueden regresar la tarjeta como objeto, como
+      // arreglo de una fila o envuelta en `card`; se normaliza aquí.
+      function normalizeCard(raw) {
+        var node = raw;
+        if (Array.isArray(node)) node = node[0] || null;
+        if (!node || typeof node !== "object") {
+          return { card: null, accessCode: null, created: null, rewardEarned: null };
+        }
+        var outer = node;
+        var accessCode = pickString(outer, ["access_code", "accessCode", "code"]);
+        var created = typeof outer.created === "boolean" ? outer.created : null;
+        var rewardEarned = typeof outer.reward_earned === "boolean" ? outer.reward_earned : null;
+        var inner = outer;
+        if (outer.card && typeof outer.card === "object") {
+          inner = outer.card;
+          accessCode = accessCode || pickString(inner, ["access_code", "accessCode", "code"]);
+        }
+        var id = pickString(inner, ["id", "card_id"]);
+        if (!id) return { card: null, accessCode: accessCode, created: created, rewardEarned: rewardEarned };
+        var cardAccess = pickString(inner, ["access_code", "accessCode", "code"]);
+        return {
+          card: {
+            id: id,
+            customerName: pickString(inner, ["customer_name", "name", "nombre"]) || "",
+            phone: pickString(inner, ["phone", "customer_phone", "telefono"]) || "",
+            stamps: Math.max(0, Math.trunc(pickNumber(inner, ["stamps", "visits", "sellos"]))),
+            rewards: Math.max(0, Math.trunc(pickNumber(inner, ["rewards_available", "rewards", "free_cuts", "cortes_gratis"]))),
+            accessCode: cardAccess
+          },
+          accessCode: accessCode || cardAccess,
+          created: created,
+          rewardEarned: rewardEarned
+        };
+      }
+      function normalizeSearchCard(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        var id = pickString(raw, ["id", "card_id"]);
+        if (!id) return null;
+        return {
+          id: id,
+          customerName: pickString(raw, ["customer_name", "name", "nombre"]) || "",
+          phone: pickString(raw, ["phone", "customer_phone", "telefono"]) || "",
+          stamps: Math.max(0, Math.trunc(pickNumber(raw, ["stamps", "visits", "sellos"]))),
+          rewards: Math.max(0, Math.trunc(pickNumber(raw, ["rewards_available", "rewards", "free_cuts", "cortes_gratis"]))),
+          accessCode: pickString(raw, ["access_code", "accessCode", "code"])
+        };
+      }
+
+      var ICON_SCISSORS_SM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>';
+
+      function openCard(card, accessCode) {
+        state.card = {
+          id: card.id,
+          customerName: card.customerName,
+          phone: card.phone,
+          stamps: card.stamps,
+          rewards: card.rewards,
+          accessCode: accessCode || card.accessCode || null
+        };
+        renderCard(null);
+        $("loyalty-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      function closeCard() {
+        state.card = null;
+        hide($("loyalty-card"));
+        $("loyalty-card").innerHTML = "";
+      }
+
+      function renderCard(cardError) {
+        var box = $("loyalty-card");
+        var card = state.card;
+        if (!card) { hide(box); box.innerHTML = ""; return; }
+        var filled = Math.min(Math.max(card.stamps, 0), 7);
+        var stampsHtml = "";
+        for (var i = 0; i < 7; i++) {
+          stampsHtml += '<span class="stamp' + (i < filled ? " filled" : "") + '">' + ICON_SCISSORS_SM + "</span>";
+        }
+        var busy = state.cardBusy;
+        box.innerHTML =
+          '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;">' +
+            '<div style="min-width:0;">' +
+              '<p style="margin:0;font-size:1.125rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(card.customerName) + '</p>' +
+              '<p class="small dim" style="margin:0;">' + esc(card.phone) + '</p>' +
+            '</div>' +
+            '<button type="button" id="card-close" class="icon-btn-sm" aria-label="Cerrar tarjeta">' +
+              '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>' +
+            '</button>' +
+          '</div>' +
+          '<p class="small dim" style="margin:1rem 0 0;">Sellos: <span class="font-display" style="font-size:1rem;color:var(--text);">' + card.stamps + '/7 visitas</span></p>' +
+          '<div class="stamps" role="img" aria-label="Pista de sellos: ' + filled + ' de 7">' + stampsHtml + '</div>' +
+          '<p class="small dim" style="margin:0.5rem 0 0;">A las 7 visitas se gana un corte gratis (7 visitas = 1 corte gratis). Al completar la séptima visita, los sellos vuelven a 0.</p>' +
+          '<p class="small dim" style="margin:0.75rem 0 0;">Cortes gratis disponibles: <span class="font-display" style="font-size:1rem;color:var(--accent);">' + card.rewards + '</span></p>' +
+          (card.accessCode
+            ? '<div class="code-box">' +
+                '<p class="xsmall dim" style="margin:0;letter-spacing:0.04em;text-transform:uppercase;">Código privado del cliente</p>' +
+                '<p class="code-value">' + esc(card.accessCode) + '</p>' +
+                '<p class="xsmall dim" style="margin:0.25rem 0 0;">Entrégaselo para que consulte su tarjeta en la página.</p>' +
+              '</div>'
+            : "") +
+          (cardError ? '<p role="alert" class="error-text" style="margin-top:0.75rem;">' + esc(cardError) + '</p>' : "") +
+          '<div style="margin-top:1rem;display:flex;flex-direction:column;gap:0.5rem;">' +
+            '<button type="button" id="card-mark" class="btn-accent"' + (busy ? " disabled" : "") + '>' +
+              '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11a2.5 2.5 0 0 0-1.77 4.27L5 22h14l.27-4.73A2.5 2.5 0 0 0 19.27 13.73Z"/><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"/></svg>' +
+              'Marcar visita</button>' +
+            '<button type="button" id="card-redeem" class="btn-outline-accent"' + (busy || card.rewards < 1 ? " disabled" : "") + '>' +
+              '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>' +
+              'Canjear corte gratis</button>' +
+            '<button type="button" id="card-issue" class="btn-outline"' + (busy ? " disabled" : "") + '>' +
+              '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>' +
+              'Generar código privado nuevo</button>' +
+          '</div>';
+        show(box);
+        $("card-close").addEventListener("click", closeCard);
+        $("card-mark").addEventListener("click", function () { cardAction("mark"); });
+        $("card-redeem").addEventListener("click", function () { cardAction("redeem"); });
+        $("card-issue").addEventListener("click", function () { cardAction("issue"); });
+      }
+
+      function cardAction(kind) {
+        if (!state.card || state.cardBusy) return;
+        var rpcName = kind === "mark" ? "mark_loyalty_visit"
+          : kind === "redeem" ? "redeem_loyalty_reward" : "issue_loyalty_code";
+        state.cardBusy = true;
+        renderCard(null);
+        callRpc(rpcName, { p_card_id: state.card.id, p_pin: state.pin }).then(function (result) {
+          state.cardBusy = false;
+          if (result.kind === "wrong_pin") { onWrongPin(); return; }
+          if (result.kind === "error") { renderCard(result.message); return; }
+          var normalized = normalizeCard(result.data);
+          if (normalized.card) {
+            var prevCode = state.card.accessCode;
+            state.card = normalized.card;
+            if (!state.card.accessCode) state.card.accessCode = prevCode;
+          }
+          if (kind === "mark") {
+            renderCard(null);
+            notify(normalized.rewardEarned
+              ? "¡Visita marcada! El cliente se ganó un corte gratis."
+              : "Visita marcada.", "ok");
+          } else if (kind === "redeem") {
+            renderCard(null);
+            notify("Corte gratis canjeado.", "ok");
+          } else {
+            var newCode = normalized.accessCode || (normalized.card && normalized.card.accessCode) || null;
+            if (newCode && state.card) state.card.accessCode = newCode;
+            renderCard(null);
+            notify("Código nuevo generado; el código anterior ya no funciona.", "ok");
+          }
+        });
+      }
+
+      /* ---- Buscar tarjeta ---- */
+      $("search-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var query = $("search-query").value.trim();
+        var err = $("search-error");
+        var resultsBox = $("search-results");
+        hide($("search-empty"));
+        resultsBox.innerHTML = "";
+        if (!query) {
+          err.textContent = "Escribe el celular o el nombre del cliente.";
+          show(err);
+          return;
+        }
+        hide(err);
+        var btn = $("search-btn");
+        btn.disabled = true;
+        callRpc("search_loyalty_cards", { p_query: query, p_pin: state.pin }).then(function (result) {
+          btn.disabled = false;
+          if (result.kind === "wrong_pin") { onWrongPin(); return; }
+          if (result.kind === "error") { err.textContent = result.message; show(err); return; }
+          var rows = Array.isArray(result.data) ? result.data : [];
+          var cards = rows.map(normalizeSearchCard).filter(function (c) { return c !== null; });
+          if (cards.length === 0) { show($("search-empty")); return; }
+          cards.forEach(function (c) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "search-result";
+            b.innerHTML =
+              '<span style="min-width:0;">' +
+                '<span style="display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(c.customerName) + '</span>' +
+                '<span class="small dim" style="display:block;">' + esc(c.phone) + '</span>' +
+              '</span>' +
+              '<span class="small dim" style="text-align:right;flex-shrink:0;">Sellos ' + c.stamps + '/7<br />' +
+              '<span style="color:var(--accent);">' + c.rewards + (c.rewards === 1 ? " corte gratis" : " cortes gratis") + '</span></span>';
+            b.addEventListener("click", function () {
+              openCard(c, c.accessCode);
+              notify("Tarjeta de " + c.customerName + " abierta.", "ok");
+            });
+            resultsBox.appendChild(b);
+          });
+        });
+      });
+
+      /* ---- Crear tarjeta ---- */
+      $("create-phone").addEventListener("input", function () { this.value = digitsOnly(this.value, 10); });
+      $("create-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = $("create-name").value.trim();
+        var phone = $("create-phone").value;
+        var err = $("create-error");
+        if (!name) { err.textContent = "Escribe el nombre del cliente."; show(err); return; }
+        if (!/^\d{10}$/.test(phone)) { err.textContent = "El celular debe tener 10 dígitos."; show(err); return; }
+        hide(err);
+        var btn = $("create-btn");
+        btn.disabled = true;
+        callRpc("find_or_create_loyalty_card", {
+          p_customer_name: name, p_phone: phone, p_pin: state.pin
+        }).then(function (result) {
+          btn.disabled = false;
+          if (result.kind === "wrong_pin") { onWrongPin(); return; }
+          if (result.kind === "error") { err.textContent = result.message; show(err); return; }
+          var normalized = normalizeCard(result.data);
+          if (!normalized.card) {
+            err.textContent = "No se pudo leer la tarjeta. Inténtalo de nuevo.";
+            show(err);
+            return;
+          }
+          openCard(normalized.card, normalized.accessCode);
+          if (normalized.created) {
+            notify("Tarjeta creada. Comparte el código privado con el cliente.", "ok");
+          } else {
+            notify("Ese teléfono ya tenía tarjeta; se muestra la existente.", "ok");
+          }
+        });
+      });
+
+      /* ============ Arranque ============ */
+      (function init() {
+        var now = new Date();
+        state.year = now.getFullYear();
+        state.month = now.getMonth() + 1;
+        var stored = readStoredPin();
+        if (stored && /^\d{4}$/.test(stored)) {
+          state.pin = stored;
+          enterDashboard();
+        } else {
+          showLock(null);
+        }
+      })();
+    </script>
+    <script>
+      // Registra el service worker para que la app instalada se actualice sola al cerrar y abrir.
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js', { scope: './' });
+        });
+      }
+    </script>
+  </body>
+</html>
